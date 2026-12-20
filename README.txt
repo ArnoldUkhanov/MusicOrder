@@ -7,3 +7,7 @@
 Java отдельно: javac Check.java
 java Check 48000 2 16 8 48000 2 16 384000
 История исходников: git clone history.bundle source
+
+Карточка заказа с техническими решениями по всем версиям:
+python passport.py studio.sqlite 229
+Готовый результат для демонстрации: order-229.txt.

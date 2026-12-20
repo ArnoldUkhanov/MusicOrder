@@ -10,3 +10,6 @@ multiple RATE,CHANNELS,BITS,DURATION RATE,CHANNELS,BITS,DURATION
 duplicate rollback OK
 unknown rollback OK
 truncated rollback OK
+order_history OK
+studio.py missing_path OK
+passport.py missing_path OK

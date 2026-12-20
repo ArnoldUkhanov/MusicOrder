@@ -5,6 +5,13 @@ import wave
 from pathlib import Path
 
 
+def open_database(path, mode="rw"):
+    uri = Path(path).resolve().as_uri() + "?mode=" + mode
+    db = sqlite3.connect(uri, uri=True)
+    db.execute("PRAGMA foreign_keys=ON")
+    return db
+
+
 def inspect_wav(path):
     with wave.open(str(path), "rb") as audio:
         rate, channels = audio.getframerate(), audio.getnchannels()
@@ -56,10 +63,12 @@ if __name__ == "__main__":
     parser.add_argument("wav")
     parser.add_argument("--brief", type=int, default=229)
     args = parser.parse_args()
-    connection = sqlite3.connect(args.database)
-    connection.execute("PRAGMA foreign_keys=ON")
     try:
-        problems = submit(connection, args.brief, args.version, args.wav)
-        print(",".join(problems) or "PASS")
-    finally:
-        connection.close()
+        connection = open_database(args.database)
+        try:
+            problems = submit(connection, args.brief, args.version, args.wav)
+            print(",".join(problems) or "PASS")
+        finally:
+            connection.close()
+    except (sqlite3.Error, OSError, EOFError, ValueError, wave.Error) as error:
+        parser.exit(1, f"Intake failed: {error}\n")
