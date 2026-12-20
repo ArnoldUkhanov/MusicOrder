@@ -1,0 +1,12 @@
+stereo PASS PASS
+mono CHANNELS CHANNELS
+rate RATE RATE
+width BITS BITS
+upper_limit PASS PASS
+lower_limit PASS PASS
+one_over DURATION DURATION
+one_under DURATION DURATION
+multiple RATE,CHANNELS,BITS,DURATION RATE,CHANNELS,BITS,DURATION
+duplicate rollback OK
+unknown rollback OK
+truncated rollback OK
