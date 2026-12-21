@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MusicOrder - приёмка музыки</title>
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<header><div class="brand">Music<span>Order</span></div><div id="mode">Учебная практика / 229</div></header>
+<main>
+<section class="intro"><p class="eyebrow">ЗАКАЗ № 229</p><h1 id="title">Меню обсерватории</h1><p id="client">Учебная игровая студия</p></section>
+<section class="brief" aria-label="Требования к поставке" id="brief"></section>
+<div class="grid">
+<section class="card history"><div class="cardtop"><h2>Поставки</h2><button id="download" type="button" class="secondary">Скачать карточку</button></div><div id="versions"></div></section>
+<section class="card"><h2>Новая версия</h2><p class="muted" id="help">Выберите WAV PCM. Результат проверки будет внесён в журнал заказа.</p>
+<form id="submission"><label>Номер версии<input id="version" type="number" min="1" required></label><label>Файл WAV<input id="file" type="file" accept=".wav,audio/wav" required></label><audio id="preview" controls hidden></audio><button type="submit" id="submit">Проверить и зарегистрировать</button></form>
+<p id="result" role="status"></p><div class="samples"><h3>Контрольные файлы</h3><div>Первая редакция · моно<audio controls preload="metadata" src="menu_v1.wav"></audio></div><div>Вторая редакция · стерео<audio controls preload="metadata" src="menu_v2.wav"></audio></div></div></section>
+</div>
+<footer>Результат PASS допускает технически подходящий файл к художественной приёмке.</footer>
+</main>
+</body></html>
