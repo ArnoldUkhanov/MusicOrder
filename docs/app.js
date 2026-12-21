@@ -67,20 +67,17 @@ el("download").addEventListener("click", () => {
 });
 (async () => {
   try {
-    const response = await fetch("api/order");
-    if (!response.ok) throw new Error("Сервер недоступен");
+    const published = location.hostname.endsWith(".github.io");
+    const response = await fetch(published ? "example.json" : "api/order");
+    if (!response.ok) throw new Error("Карточка заказа недоступна");
     render(await response.json());
-  } catch (error) {
-    try {
-      const example = await fetch("example.json");
-      if (!example.ok) throw new Error("Снимок заказа недоступен");
-      render(await example.json());
+    if (published) {
       el("mode").textContent = "Демонстрационная карточка";
       el("help").textContent = "Для регистрации собственных WAV запустите локальный сервер по README.";
       el("submission").hidden = true;
-    } catch (fallbackError) {
-      el("result").textContent = fallbackError.message;
-      el("submit").disabled = true;
     }
+  } catch (error) {
+    el("result").textContent = error.message;
+    el("submit").disabled = true;
   }
 })();
