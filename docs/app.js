@@ -72,7 +72,6 @@ el("download").addEventListener("click", () => {
     if (!response.ok) throw new Error("Карточка заказа недоступна");
     render(await response.json());
     if (published) {
-      el("mode").textContent = "Демонстрационная карточка";
       el("help").textContent = "Для регистрации собственных WAV запустите локальный сервер по README.";
       el("submission").hidden = true;
     }

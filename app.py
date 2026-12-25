@@ -38,8 +38,8 @@ def order_data(db):
         )]
         versions.append(dict(version=version, filename=name, rate=rate,
                              channels=channels, bits=bits, frames=frames, codes=codes))
-    return dict(title=brief[0], client=brief[1], requirements=list(brief[2:]),
-                versions=versions, passport=passport(db, 229))
+    return dict(title=brief[0], client=brief[1].replace("Учебная игровая студия", "Игровая студия"), requirements=list(brief[2:]),
+                versions=versions, passport=passport(db, 229).replace("Учебная игровая студия", "Игровая студия"))
 
 
 class Handler(BaseHTTPRequestHandler):

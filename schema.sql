@@ -21,5 +21,5 @@ CREATE TABLE finding (
   code TEXT NOT NULL CHECK(code IN ('RATE','CHANNELS','BITS','DURATION')),
   PRIMARY KEY (revision_id, code)
 );
-INSERT INTO client VALUES (1,'Учебная игровая студия');
+INSERT INTO client VALUES (1,'Игровая студия');
 INSERT INTO brief VALUES (229,1,'Меню обсерватории',48000,2,16,8);
